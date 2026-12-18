@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Herakles</title>
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Herakles">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+/* VOICE: a gym notebook in your pocket — calm, quick, thumb-first.
+   IDEA: an iOS-native training log; bronze for the hero's medal.
+   COLOUR: system greys, one bronze accent; follows the phone's light/dark setting.
+   TYPE: Apple system font, large titles. LAYOUT: one column, bottom tab bar. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f2f2f7,#2c2c2e);
+  --ink:light-dark(#000,#fff);--mut:light-dark(#6c6c70,#98989f);--line:light-dark(#d1d1d6,#38383a);
+  --acc:light-dark(#b45309,#f59e42);--acc-ink:light-dark(#fff,#1a0f00);--good:light-dark(#1a7f37,#30d158);--bad:light-dark(#c62828,#ff453a);
+  --p:light-dark(#2563eb,#64a0ff);--c:light-dark(#b45309,#f59e42);--f:light-dark(#7e22ce,#bf5af2)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{padding:calc(env(safe-area-inset-top) + 8px) 16px calc(env(safe-area-inset-bottom) + 96px);max-width:640px;margin:0 auto}
+h1{font-size:34px;line-height:1.1;margin:4px 0 0;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+h2{font-size:22px;margin:0 0 6px}h3{font-size:17px;margin:0}
+p{margin:6px 0}.muted{color:var(--mut)}.small{font-size:14px}.center{text-align:center}
+.eyebrow{font-size:13px;color:var(--mut);margin:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;margin:8px 0 14px}
+.card{display:block;width:100%;text-align:left;background:var(--card);border:0;border-radius:14px;padding:14px 16px;margin:0 0 12px;color:inherit;font:inherit}
+button.card{cursor:pointer}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.row2{display:flex;gap:8px;margin-top:8px}.row2>*{flex:1}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:10px 16px;border-radius:12px;border:0;background:var(--acc);color:var(--acc-ink);font:600 17px/1.2 inherit;font-family:inherit;margin-top:8px;text-decoration:none;cursor:pointer}
+.btn.alt{background:var(--ink);color:var(--bg)}
+.btn.ghost{background:var(--card2);color:var(--acc)}
+.btn.danger{color:var(--bad)}.btn.danger:not(.ghost){background:var(--bad);color:#fff}
+.btn.sm{min-height:36px;font-size:15px;padding:6px 12px;width:auto}
+.row2 .btn.sm{width:100%}
+.btn:active,.card:active{opacity:.7}
+.icon{width:44px;height:44px;border:0;border-radius:22px;background:transparent;color:var(--acc);font-size:24px;cursor:pointer}
+.icon:disabled{opacity:.3}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card2);border:0;border-radius:10px;padding:12px;margin-top:4px}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.lbl{display:block;font-size:14px;color:var(--mut);margin-top:10px}
+.chkl{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px}.chkl input{width:auto;margin:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px}
+.seg{display:flex;background:var(--card2);border-radius:10px;padding:3px;margin:0 0 12px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:500 14px/1.2 inherit;font-family:inherit;padding:9px 4px;border-radius:8px;cursor:pointer}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15);font-weight:600}
+.sec{margin:20px 4px 8px;color:var(--mut);font-size:15px;font-weight:600}
+.banner{border-left:4px solid var(--acc)}.banner.warn{border-left-color:var(--bad)}
+.resume{display:flex;justify-content:space-between;align-items:center;background:var(--acc);color:var(--acc-ink)}
+.plan h2{font-size:26px}
+.tpl.sugg{outline:2px solid var(--acc)}
+.food-sum{display:flex;gap:14px;align-items:center}
+.ring{width:118px;flex:none}.ring-bg{fill:none;stroke:var(--card2);stroke-width:12}
+.ring-fg{fill:none;stroke:var(--acc);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .5s}.ring-fg.over{stroke:var(--bad)}
+.ring-v{text-anchor:middle;font:700 26px -apple-system,system-ui,sans-serif;fill:var(--ink)}.ring-s{text-anchor:middle;font:13px -apple-system,system-ui,sans-serif;fill:var(--mut)}
+.grow{flex:1}
+.mbar{margin:6px 0}.mbar-h{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.mbar-t{height:7px;background:var(--card2);border-radius:4px;overflow:hidden;margin-top:3px}.mbar-t i{display:block;height:100%;border-radius:4px}
+.mbar-t i.p{background:var(--p)}.mbar-t i.c{background:var(--c)}.mbar-t i.f{background:var(--f)}
+.fridge{border:2px dashed var(--acc)}.fridge b{display:block;margin-bottom:2px}
+.entry{display:flex;justify-content:space-between;gap:12px;width:100%;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.entry small{display:block;font-size:13px;color:var(--mut)}.entry>span:last-child{text-align:right;flex:none}
+.chkrow{align-items:center}.chkrow input{width:22px;height:22px;margin:0;flex:none}
+.daynav{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}.kv b{text-align:right}
+.good{color:var(--good)}.bad{color:var(--bad)}.err{color:var(--bad)}
+.scroll{overflow-x:auto;margin-top:10px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl th{text-align:right;color:var(--mut);font-weight:500;padding:6px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{text-align:right;padding:8px 4px;border-bottom:1px solid var(--line);white-space:nowrap}.tbl th:first-child,.tbl td:first-child{text-align:left}
+.chart{width:100%;height:auto;display:block;margin:6px 0}.chart .dot{fill:var(--mut);opacity:.6}.chart .trend{fill:none;stroke:var(--acc);stroke-width:2.5}.chart .ax{font-size:10px;fill:var(--mut)}
+.hist{padding:12px 16px}
+/* active workout */
+.top.act h1{color:var(--acc)}
+.exc{padding:12px 12px 14px}
+.exname{display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--ink);font:inherit;padding:4px 0;text-align:left;cursor:pointer}
+.exname b{font-size:17px}.vid{flex:none;width:24px;height:24px;border-radius:12px;background:var(--acc);color:var(--acc-ink);font-size:11px;display:grid;place-items:center;font-weight:700}
+.sets{margin-top:6px}
+.sh,.set{display:grid;grid-template-columns:28px minmax(0,1fr) 72px 60px 44px;gap:6px;align-items:center}
+.sh{font-size:12px;color:var(--mut);padding:0 2px 4px}.sh span:nth-child(n+3){text-align:center}
+.set{padding:4px 2px;border-radius:10px;font-variant-numeric:tabular-nums}
+.set.done{background:color-mix(in srgb,var(--good) 18%,transparent)}
+.set input{margin:0;padding:9px 4px;text-align:center;font-weight:600}
+.set.done input{background:transparent}
+.sn{font-weight:700;text-align:center}.prev{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chk{width:44px;height:40px;border:0;border-radius:10px;background:var(--card2);color:var(--mut);font-size:18px;font-weight:700;cursor:pointer}
+.set.done .chk{background:var(--good);color:#fff}
+#rest{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 70px);max-width:616px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 12px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#rest .rt-row{display:flex;align-items:center;gap:8px}#rest .rt-time{font:700 28px/1 -apple-system,system-ui;font-variant-numeric:tabular-nums;flex:1;text-align:center}
+#rest button{border:0;border-radius:10px;background:color-mix(in srgb,var(--bg) 18%,transparent);color:var(--bg);font:600 15px -apple-system,system-ui;min-width:56px;height:40px;cursor:pointer}
+#rest .rt-bar{height:4px;background:color-mix(in srgb,var(--bg) 20%,transparent);border-radius:2px;margin-top:8px;overflow:hidden}#rest .rt-bar i{display:block;height:100%;background:var(--acc);transition:width .25s linear}
+#rest.done{background:var(--good)}
+/* tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:10}
+.tabbar button{flex:1;border:0;background:none;color:var(--mut);font:500 11px -apple-system,system-ui;padding:7px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-height:50px}
+.tabbar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button.on{color:var(--acc)}
+/* sheet */
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30;display:flex;align-items:flex-end;opacity:0;transition:opacity .2s}
+#sheet.open{opacity:1}
+.sheet-body{width:100%;max-width:640px;margin:0 auto;max-height:88vh;overflow-y:auto;background:var(--bg);border-radius:16px 16px 0 0;padding:20px 16px calc(env(safe-area-inset-bottom) + 20px);transform:translateY(30px);transition:transform .2s}
+#sheet.open .sheet-body{transform:none}
+.sheet-body::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:var(--line);margin:-10px auto 12px}
+.recipe ul,.recipe ol,.pr ul{padding-left:20px;margin:6px 0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 190px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:15px;z-index:40;max-width:90vw;text-align:center}
+.offline-pill{display:none}.offline .offline-pill{display:block;position:fixed;top:calc(env(safe-area-inset-top) + 6px);right:12px;font-size:12px;background:var(--card2);color:var(--mut);padding:3px 9px;border-radius:10px;z-index:15}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<span class="offline-pill">Offline</span>
+<main id="view"></main>
+<div id="rest" hidden><div class="rt-row"><button data-rest="-15" aria-label="Minus 15 seconds">−15</button><span class="rt-time">0:00</span><button data-rest="15" aria-label="Plus 15 seconds">+15</button><button data-rest="skip">Skip</button></div><div class="rt-bar"><i></i></div></div>
+<nav class="tabbar" aria-label="Sections">
+  <button data-a="tab" data-t="today"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Today</button>
+  <button data-a="tab" data-t="train"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>Train</button>
+  <button data-a="tab" data-t="food"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5a2 2 0 0 0 2 2M11 3v5a2 2 0 0 1-2 2M17 21V3c-2 1-3 4-3 8h3"/></svg>Food</button>
+  <button data-a="tab" data-t="body"><svg viewBox="0 0 24 24"><path d="M4 20l5-6 4 3 7-9M15 8h5v5"/></svg>Body</button>
+  <button data-a="tab" data-t="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+</nav>
+<div id="sheet" hidden><div class="sheet-body"></div></div>
+<div id="toast" hidden role="status"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
